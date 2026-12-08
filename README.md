@@ -9,6 +9,15 @@ Audio & video to subtitles, fully offline on Windows — batch transcription, sm
 ![offline](https://img.shields.io/badge/offline-100%25-3DDC97)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+## 下载
+
+Windows 10/11 64 位，解压即用，**不需要安装 Python、CUDA Toolkit 或任何依赖**——包内已带便携运行时和 large-v3 模型（约 3.1 GB）。
+
+- **夸克网盘**：<https://pan.quark.cn/s/8f58fd4c32d6>
+- **迅雷网盘**：<https://pan.xunlei.com/s/VP8Ipwiy0-bYoTObQ6tqcRRKA1?pwd=d8k9>　提取码 `d8k9`
+
+解压到固定目录（别在压缩包里直接双击），双击 `启动.bat` 就能用：有 N 卡自动走 GPU，没有就自动切 CPU + int8。想确认环境状态，双击 `自检.bat`，它会逐项检查 Python、依赖、ffmpeg、模型、显卡。
+
 ![主界面](docs/screen-night.png)
 
 ## 它解决什么问题
@@ -60,23 +69,9 @@ Audio & video to subtitles, fully offline on Windows — batch transcription, sm
 | --- | --- |
 | ![模型](docs/screen-models.png) | ![便当](docs/screen-bento.png) |
 
-## 快速开始
+## 从源码运行
 
-### 方式一：下载免安装包（推荐，仅 Windows）
-
-到 [Releases](../../releases) 下载最新的 `NoWordLost-v2.x-win64.zip`（约 3 GB，内含便携 Python 运行时与模型），解压到固定目录，双击 `启动.bat` 即可。
-
-国内网盘速度更快，内容与 Release 一致：
-
-- 夸克网盘：<https://pan.quark.cn/s/8f58fd4c32d6>
-- 迅雷网盘：<https://pan.xunlei.com/s/VP8Ipwiy0-bYoTObQ6tqcRRKA1?pwd=d8k9>（提取码 `d8k9`）
-- 开源地址：<https://github.com/vipy800/nowordlost>
-
-接收方电脑只需要 Windows 10/11 64 位，**不需要安装 Python、CUDA Toolkit 或任何依赖**。想确认环境状态，双击 `自检.bat`，它会逐项检查 Python、依赖、ffmpeg、模型、显卡。
-
-> 仓库里不放模型和运行时（体积原因），它们只出现在 Release 附件与上面的网盘里。
-
-### 方式二：从源码运行
+已经下载了上面的免安装包就不用看这节，直接双击 `启动.bat`。
 
 ```bash
 git clone https://github.com/vipy800/nowordlost.git
@@ -154,7 +149,7 @@ nowordlost/
 │  ├─ cli.py               # 命令行
 │  └─ ui/                  # PySide6 界面（skins / widgets / main_window）
 ├─ models/                 # 模型（不入库）
-├─ runtime/                # 便携 Python（仅 Release 附带）
+├─ runtime/                # 便携 Python（仅免安装包附带）
 ├─ output/                 # 默认输出
 └─ docs/                   # 截图
 ```
@@ -191,7 +186,7 @@ nowordlost/
 能。启动时检测不到 CUDA 会自动切 CPU + int8 并写回配置，速度约为 GPU 的 1/3 到 1/5。
 
 **提示缺少 VCRUNTIME140.dll / api-ms-win-crt**
-装一次 [Microsoft Visual C++ 2015–2022 运行库（x64）](https://aka.ms/vs/17/release/vc_redist.x64.exe)。Release 包里的 `runtime` 已自带该 DLL。
+装一次 [Microsoft Visual C++ 2015–2022 运行库（x64）](https://aka.ms/vs/17/release/vc_redist.x64.exe)。免安装包里的 `runtime` 已自带该 DLL。
 
 **字幕压制失败**
 需要 ffmpeg。把 `ffmpeg.exe` 放到程序根目录或加入 PATH；识别本身不依赖 ffmpeg。
