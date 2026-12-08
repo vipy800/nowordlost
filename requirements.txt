@@ -1,0 +1,12 @@
+# 一字不落 · NoWordLost 运行依赖
+# 版本上限是有意加的：新版本大版本改动过 API，装最新的会直接跑不起来（已实测 av 19 会报错）
+
+faster-whisper>=1.0.0,<1.3
+PySide6>=6.6.0,<6.13
+pysubs2>=0.7.0,<2
+zhconv>=1.4.3
+soundfile>=0.12.1,<1
+huggingface_hub>=0.20.0,<3
+sherpa-onnx>=1.10.0,<3
+av>=12.0.0,<18
+numpy>=1.24,<3
