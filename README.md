@@ -9,6 +9,14 @@ Audio & video to subtitles, fully offline on Windows — batch transcription, sm
 ![offline](https://img.shields.io/badge/offline-100%25-3DDC97)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+**简体中文** ｜ [English](#english)
+
+## 目录
+
+- [下载](#下载) · [它解决什么问题](#它解决什么问题) · [功能](#功能) · [怎么选配置](#怎么选配置)
+- [界面](#界面) · [从源码运行](#从源码运行) · [命令行](#命令行) · [目录结构](#目录结构)
+- [配置项](#配置项) · [调参建议](#调参建议) · [常见问题](#常见问题) · [技术实现](#技术实现) · [已知限制](#已知限制) · [English](#english)
+
 ## 下载
 
 Windows 10/11 64 位，解压即用，**不需要安装 Python、CUDA Toolkit 或任何依赖**——包内已带便携运行时和 large-v3 模型（约 3.1 GB）。
@@ -58,6 +66,21 @@ Windows 10/11 64 位，解压即用，**不需要安装 Python、CUDA Toolkit �
 - 拖拽导入文件或整个文件夹，17 种音视频格式
 - 夜航 / 便当两套皮肤，无边框窗口，实时字幕面板，运行日志
 - 快捷键：`Ctrl+O` 添加文件、`Ctrl+Enter` 开始、`F5` 换肤、`Esc` 停止
+
+## 怎么选配置
+
+不想逐项调参，按自己的场景对号入座，改完点「保存设置」：
+
+| 你要的结果 | 推荐设置 |
+| --- | --- |
+| 只要一份文字稿 | 输出格式只勾 `TXT`；不用管字幕参数 |
+| 字幕导入剪映 / PR | 勾 `SRT`（或 `ASS` 保留样式），每行 14–18 字，单条最长 4–6 秒 |
+| 会议、访谈要分清谁在说 | 打开「启用说话人分离」，人数留「自动判断」，勾「说话人前缀」，会额外输出 `*_对话稿.txt` |
+| 中英双语字幕 | 勾「启用翻译」，输出方式选「原文 + 译文（双行）」；接口用硅基流动，设置页有注册按钮 |
+| 课程、讲座整理成笔记 | 勾 `SRT` + `MD`，「热词提示」里填人名、公司名、专业术语 |
+| 直接把字幕烧进视频 | 勾「生成压制字幕的视频」（需 ffmpeg），输出 `*_字幕版.mp4` |
+| 老机器 / 没独显 | 计算精度改 `int8`，模型换 `medium` 或 `large-v3-turbo` |
+| 服务器 / 定时批处理 | 走命令行，见 [命令行](#命令行) |
 
 ## 界面
 
@@ -234,3 +257,46 @@ nowordlost/
 ## 许可证
 
 代码以 MIT 协议开源，见 [LICENSE](LICENSE)。模型与第三方库遵循各自许可证（faster-whisper MIT、CTranslate2 MIT、sherpa-onnx Apache-2.0、3D-Speaker Apache-2.0、PySide6 LGPLv3），商用前请自行确认合规性。
+
+## English
+
+**NoWordLost** turns audio and video into subtitles entirely offline on Windows. Recognition, line breaking and speaker diarization all run on your own machine — nothing is uploaded, no account, no quota. Only the optional bilingual translation talks to a network API (any OpenAI-compatible endpoint).
+
+**Download** — Windows 10/11 x64, no Python or CUDA Toolkit required (portable runtime and the large-v3 model are bundled, ~3.1 GB):
+
+- Quark: <https://pan.quark.cn/s/8f58fd4c32d6>
+- Xunlei: <https://pan.xunlei.com/s/VP8Ipwiy0-bYoTObQ6tqcRRKA1?pwd=d8k9>　code `d8k9`
+
+Unzip to a fixed folder and double-click `启动.bat`. An NVIDIA GPU is used automatically when present; otherwise it falls back to CPU int8.
+
+**Features**
+
+- faster-whisper (CTranslate2) with large-v3 / large-v3-turbo / medium / small, 30+ languages, VAD, word timestamps, hot-word prompting
+- Four-way line breaking — punctuation priority, CJK display width, max duration, semantic pauses — so phrases are not cut mid-word
+- Output TXT / SRT / VTT / ASS / Markdown / JSON; optional burn-in to `*_字幕版.mp4` (needs ffmpeg)
+- Speaker diarization with sherpa-onnx + 3D-Speaker Chinese embeddings + FastClustering, pure CPU, no HuggingFace token; extra `*_对话稿.txt` merged by speaker
+- Bilingual subtitles through any OpenAI-compatible API; speaker prefixes are excluded from translation and restored afterwards
+- Batch queue, live subtitle preview, per-file progress, stop and retry, two UI skins
+
+**Run from source**
+
+```bash
+git clone https://github.com/vipy800/nowordlost.git
+cd nowordlost
+python -m pip install -r requirements.txt
+python main.py
+```
+
+Python 3.10–3.12. Each model lives in `models/<name>/` and must contain `model.bin` and `config.json`; the Models tab can download them for you.
+
+**CLI**
+
+```bash
+python main.py --cli "D:\lectures" --lang zh -f srt txt --diarize
+```
+
+`--doctor` prints an environment report, `--shot out.png` saves a window screenshot.
+
+**License** MIT. Bundled models and third-party libraries keep their own licenses.
+
+[返回中文](#下载)
